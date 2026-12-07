@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aqua — proyecto multimedia para el ODS 6, agua limpia y saneamiento. Cortometraje, galería, soundtrack y redes sociales.">
+    <meta name="theme-color" content="#333333">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Montserrat:wght@500;600;700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/webp" sizes="32x32" href="img/favicon-32.webp">
+    <link rel="icon" type="image/webp" sizes="512x512" href="img/favicon.webp">
+    <link rel="apple-touch-icon" href="img/favicon.webp">
+    <title>Aqua · ODS 6 — Agua Limpia y Saneamiento</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <nav class="site-header" id="nav" aria-label="Navegación principal">
+        <div class="nav-inner">
+            <a class="brand" href="#top" data-target="#top" aria-label="Aqua, inicio">
+                <img src="img/logo.webp" alt="Aqua">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <button type="button" data-target="#section-3">Cortometraje</button>
+                <button type="button" data-target="#section-4">Galería</button>
+                <button type="button" data-target="#section-5">Soundtrack</button>
+                <button type="button" data-target="#footer">Redes Sociales</button>
+                <a href="productora.html">Productora</a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="nav-scrim" id="navScrim" hidden></div>
+
+    <main id="main">
+        <div id="escenario">
+            <div class="escenario-panel" id="escenarioPanel">
+                <div class="escenario-bg" aria-hidden="true">
+                    <video class="escenario-bg-video" autoplay muted loop playsinline>
+                        <source src="Videos/video agua_1.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="escenario-ola" aria-hidden="true">
+                    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+                        <path d="M0,96 C240,180 480,0 720,72 C960,144 1200,24 1440,96 L1440,180 L0,180 Z"/>
+                    </svg>
+                </div>
+
+                <header class="lamina es-activa" id="header" data-lamina-index="0" aria-hidden="false">
+                    <div class="hero-inner">
+                        <div class="textos">
+                            <div class="textos-box">
+                                <h1>ODS 6<span class="subtitulo">Agua Limpia y Saneamiento</span></h1>
+                                <p class="hero-lead">El ODS 6 busca garantizar la disponibilidad de agua
+                                    limpia y el acceso a saneamiento para todas las
+                                    personas. Promueve el uso responsable del agua,
+                                    la protección de ríos y fuentes hídricas, la
+                                    reducción de la contaminación y un mejor manejo
+                                    de los recursos hídricos para asegurar agua de
+                                    calidad para las generaciones presentes y
+                                    futuras.</p>
+                            </div>
+                        </div>
+                        <video src="Videos/Mascota.webm" class="mascota-ods" autoplay muted loop playsinline aria-label="Mascota"></video>
+                    </div>
+                    <button type="button" class="scroll-cue" data-target="#section-1" aria-label="Desplázate hacia la siguiente sección">
+                        <span></span>
+                    </button>
+                </header>
+
+                <section class="lamina es-siguiente" id="section-1" data-lamina-index="1" aria-hidden="true">
+                    <div class="section-grid reverse">
+                        <div class="aqua">
+                            <div class="aqua-box">
+                                <h2>¿Qué es <span class="text-accent">Aqua</span>?</h2>
+                                <p>Aqua es un proyecto multimedia creado para promover
+                                    el cuidado y uso responsable del agua, dirigido a jóvenes
+                                    y adultos que consumen contenido digital y se interesan por
+                                    el medio ambiente. A través de contenidos audiovisuales, diseño
+                                    y comunicación digital, busca generar conciencia ambiental
+                                    mediante herramientas interactivas, innovadoras y atractivas.
+                                    Su objetivo es resaltar la importancia del agua para la vida,
+                                    inspirando hábitos sostenibles y mensajes que impulsen el cambio.
+                                    Cada gota que protegemos hoy asegura bienestar para el futuro,
+                                    uniendo tecnología y creatividad por un planeta sostenible.</p>
+                            </div>
+                        </div>
+                        <video src="Videos/Mascota 2.webm" class="mascota-aqua" autoplay muted loop playsinline aria-label="Mascota"></video>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section id="section-2" class="section universo-aqua">
+            <div class="ua-decor" aria-hidden="true">
+                <span class="ua-bubble ua-bubble-1"></span>
+                <span class="ua-bubble ua-bubble-2"></span>
+                <span class="ua-bubble ua-bubble-3"></span>
+                <span class="ua-bubble ua-bubble-4"></span>
+                <span class="ua-bubble ua-bubble-5"></span>
+                <span class="ua-bubble ua-bubble-6"></span>
+                <span class="ua-bubble ua-bubble-7"></span>
+                <span class="ua-bubble ua-bubble-8"></span>
+                <span class="ua-bubble ua-bubble-9"></span>
+                <span class="ua-wave"></span>
+            </div>
+
+            <div class="section-heading reveal">
+                <span class="tag">Universo Aqua</span>
+                <h2>Estrategia Transmedia</h2>
+                <p class="ua-lead"><span class="text-wave">Aqua</span> no es solo una marca, es un universo
+                    multimedia que conecta tecnología, creatividad y conciencia
+                    ambiental a través de múltiples plataformas digitales.</p>
+                <p class="ua-intro">Una experiencia transmedia que te invita a descubrir, sentir y participar
+                    en torno al cuidado del agua, a través de diferentes formatos y plataformas.</p>
+            </div>
+
+            <div class="ua-grid reveal">
+                <article class="ua-card ua-card-corto">
+                    <div class="ua-media">
+                        <img src="img/cortometraje.webp" alt="Cámara de cine grabando una escena durante el rodaje del cortometraje" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16M8 4v5M16 4v5" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 12.5 4 2-4 2v-4Z" fill="currentColor"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Cortometraje</h3>
+                        <p>Una historia visual que inspira el cuidado del agua.</p>
+                        <div class="ua-detalle" id="ua-detalle-1">
+                            <div class="ua-detalle-inner">
+                                <button type="button" class="ua-detalle-close" aria-label="Cerrar">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                </button>
+                                <h3>Cortometraje</h3>
+                                <p>Es el corazón de la historia. Un relato audiovisual que muestra por qué el agua es vida y cómo nuestras decisiones diarias la afectan.</p>
+                                <p>Mira el cortometraje, sigue la cuenta regresiva y entérate cuándo se estrena.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ua-card ua-card-galeria">
+                    <div class="ua-media">
+                        <img src="img/4.webp" alt="Paisaje de un humedal con el cielo reflejado en el agua" loading="lazy">
+                        <img class="ua-media-accent" src="img/3.webp" alt="" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m4 16 4.5-4.5a1.5 1.5 0 0 1 2.12 0L16 17M14 13.5l1.5-1.5a1.5 1.5 0 0 1 2.12 0L20 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="8.5" r="1.4" stroke="currentColor" stroke-width="1.6"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Galería</h3>
+                        <p>Imágenes, momentos y contenidos que hacen parte del universo Aqua.</p>
+                        <div class="ua-detalle" id="ua-detalle-2">
+                            <div class="ua-detalle-inner">
+                                <button type="button" class="ua-detalle-close" aria-label="Cerrar">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                </button>
+                                <h3>Galería</h3>
+                                <p>Una colección de imágenes del universo Aqua: paisajes, agua y momentos que acompañan la historia.</p>
+                                <p>Arrastra la órbita para descubrir cada fotografía y ábrela en grande.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ua-card ua-card-sound">
+                    <div class="ua-media">
+                        <img src="img/disco.webp" alt="Disco del soundtrack de Aqua" loading="lazy">
+                        <div class="ua-waveform" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Soundtrack</h3>
+                        <p>Escucha las piezas sonoras creadas para acompañar la experiencia de Aqua.</p>
+                        <div class="ua-detalle" id="ua-detalle-3">
+                            <div class="ua-detalle-inner">
+                                <button type="button" class="ua-detalle-close" aria-label="Cerrar">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                </button>
+                                <h3>Soundtrack</h3>
+                                <p>Las piezas sonoras que acompañan la experiencia, pensadas para transmitir emoción y conciencia ambiental.</p>
+                                <p>Elige una canción de la lista y mira girar el disco.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ua-card ua-card-redes">
+                    <div class="ua-media">
+                        <img src="img/redes.webp" alt="Comunidad y redes sociales de Aqua" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="m8.1 10.8 7.8-4.6M8.1 13.2l7.8 4.6" stroke="currentColor" stroke-width="1.6"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Redes sociales</h3>
+                        <p>Conecta con Aqua, participa y descubre nuevos contenidos sobre el cuidado del agua.</p>
+                        <div class="ua-detalle" id="ua-detalle-4">
+                            <div class="ua-detalle-inner">
+                                <button type="button" class="ua-detalle-close" aria-label="Cerrar">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                </button>
+                                <h3>Redes sociales</h3>
+                                <p>El lugar donde la comunidad participa, comparte y descubre nuevos contenidos sobre el cuidado del agua.</p>
+                                <p>Síguenos y sé parte del cambio.</p>
+                                <!-- URLs de redes: mantener sincronizadas entre index.html y productora.html -->
+                                <div class="ua-detalle-links">
+                                    <a class="ua-detalle-link" href="https://www.instagram.com/soy__aqua" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Aqua (se abre en una pestaña nueva)">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2Zm0 1.8c-2.65 0-2.98.01-4.02.06-.87.04-1.34.18-1.65.3-.42.16-.71.36-1.02.67-.31.31-.5.6-.67 1.02-.12.31-.26.78-.3 1.65C4.29 7.52 4.3 7.85 4.3 10.5v3c0 2.65.01 2.98.06 4.02.04.87.18 1.34.3 1.65.17.42.36.71.67 1.02.31.31.6.5 1.02.67.31.12.78.26 1.65.3 1.04.05 1.37.06 4.02.06s2.98-.01 4.02-.06c.87-.04 1.34-.18 1.65-.3.42-.17.71-.36 1.02-.67.31-.31.5-.6.67-1.02.12-.31.26-.78.3-1.65.05-1.04.06-1.37.06-4.02v-3c0-2.65-.01-2.98-.06-4.02-.04-.87-.18-1.34-.3-1.65a2.73 2.73 0 0 0-.67-1.02 2.73 2.73 0 0 0-1.02-.67c-.31-.12-.78-.26-1.65-.3C14.98 3.81 14.65 3.8 12 3.8Zm0 3.47a4.73 4.73 0 1 1 0 9.46 4.73 4.73 0 0 1 0-9.46Zm0 1.8a2.93 2.93 0 1 0 0 5.86 2.93 2.93 0 0 0 0-5.86Zm5.02-3.2a1.11 1.11 0 1 1 0 2.22 1.11 1.11 0 0 1 0-2.22Z"/></svg>
+                                        Instagram
+                                    </a>
+                                    <a class="ua-detalle-link" href="https://www.tiktok.com/@soy__aqua" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Aqua (se abre en una pestaña nueva)">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 2h-3.2v13.4a2.6 2.6 0 1 1-2.6-2.6c.2 0 .4.02.6.05V9.6a5.8 5.8 0 1 0 5.2 5.77V9.1a7.6 7.6 0 0 0 4.3 1.3V7.2a4.3 4.3 0 0 1-4.3-4.3V2Z"/></svg>
+                                        TikTok
+                                    </a>
+                                    <a class="ua-detalle-link" href="https://www.youtube.com/@aquanova-w2y" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Aqua (se abre en una pestaña nueva)">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.21-1.5-.87-2.16c-.83-.87-1.76-.87-2.19-.92C15.44 4 12 4 12 4h-.01s-3.44 0-6.54.12c-.43.05-1.36.05-2.19.92-.66.66-.87 2.16-.87 2.16S2.17 8.96 2.17 10.7v1.6c0 1.74.22 3.49.22 3.49s.21 1.5.87 2.16c.83.87 1.92.84 2.4.94C7.4 19 12 19 12 19s3.45 0 6.55-.12c.43-.05 1.36-.05 2.19-.92.66-.66.87-2.16.87-2.16s.22-1.74.22-3.49v-1.6c0-1.74-.22-3.49-.22-3.49ZM9.95 14.4V8.9l5.4 2.76-5.4 2.75Z"/></svg>
+                                        YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="section-3" class="section section-dark">
+            <div class="section-heading light reveal">
+                <h2>Cortometraje</h2>
+                <p>Sumérgete en el universo visual de Aqua antes del estreno oficial.</p>
+            </div>
+
+            <div class="video-wrap reveal">
+                <iframe src="https://www.youtube-nocookie.com/embed/6Y_e99B9NvM" title="Cortometraje Gotas" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="countdown reveal" id="countdown" data-target-date="2026-12-09T18:00:00">
+                <div class="countdown-item">
+                    <span class="countdown-value" data-cd="days">00</span>
+                    <small>Días</small>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" data-cd="hours">00</span>
+                    <small>Horas</small>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" data-cd="mins">00</span>
+                    <small>Min</small>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" data-cd="secs">00</span>
+                    <small>Seg</small>
+                </div>
+            </div>
+
+            <a class="btn btn-primary reveal" href="https://www.youtube.com/watch?v=QXibcL7-XbU" target="_blank" rel="noopener">
+                Ver en YouTube
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+
+            <div class="trailer-ola" aria-hidden="true">
+                <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+                    <path d="M0,96 C240,180 480,0 720,72 C960,144 1200,24 1440,96 L1440,180 L0,180 Z"/>
+                </svg>
+            </div>
+        </section>
+
+        <section id="section-4" class="section gs-edge-bottom">
+            <div class="section-heading reveal">
+                <span class="tag">Universo visual</span>
+                <h2>Galería</h2>
+                <p>Cada paisaje cuenta una historia. Descubre lo que debemos proteger.</p>
+            </div>
+
+            <a class="skip-link" href="#section-5" id="galleryMarqueeSkipLink">Saltar galería</a>
+            <div class="marquee-gallery" id="galleryMarquee">
+                <div class="marquee-row" data-dir="left" style="--duration: 130s">
+                    <div class="marquee-track">
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="0" data-title="Atardecer sobre el río" data-desc="Los últimos rayos del sol se reflejan en un río de aguas tranquilas bordeado de pasto y vegetación." data-fact="Los ríos de llanura transportan sedimentos que fertilizan las tierras que los rodean." aria-label="Ver Atardecer sobre el río">
+                                <img src="img/1.webp" alt="Los últimos rayos del sol se reflejan en un río de aguas tranquilas bordeado de pasto y vegetación." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="5" data-title="Río entre la vegetación" data-desc="Un río de aguas turbias baja entre rocas y vegetación espesa en una zona de montaña." data-fact="Después de las lluvias los ríos arrastran sedimentos; la vegetación de las orillas ayuda a frenar la erosión." aria-label="Ver Río entre la vegetación">
+                                <img src="img/6.webp" alt="Un río de aguas turbias baja entre rocas y vegetación espesa en una zona de montaña." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="2" data-title="Canoa al atardecer" data-desc="Una canoa de madera descansa en la orilla de un cuerpo de agua sereno mientras el sol se pone entre los árboles." data-fact="Para muchas comunidades, los ríos y humedales son vía de transporte, alimento y sustento diario." aria-label="Ver Canoa al atardecer">
+                                <img src="img/3.webp" alt="Una canoa de madera descansa en la orilla de un cuerpo de agua sereno mientras el sol se pone entre los árboles." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="7" data-title="Río bajo el cielo azul" data-desc="Un río de aguas tranquilas refleja el cielo y las nubes, con una orilla de pasto y vegetación al fondo." data-fact="Los ríos de aguas calmas son hábitat de peces y aves, y dependen de que sus orillas se mantengan sin contaminación." aria-label="Ver Río bajo el cielo azul">
+                                <img src="img/8.webp" alt="Un río de aguas tranquilas refleja el cielo y las nubes, con una orilla de pasto y vegetación al fondo." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="marquee-row" data-dir="right" style="--duration: 155s">
+                    <div class="marquee-track">
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="3" data-title="Cielo reflejado en el agua" data-desc="Las nubes y la luz del sol se reflejan en un humedal sereno, visto desde una canoa." data-fact="Los humedales almacenan agua, regulan las inundaciones y albergan una gran biodiversidad." aria-label="Ver Cielo reflejado en el agua">
+                                <img src="img/4.webp" alt="Las nubes y la luz del sol se reflejan en un humedal sereno, visto desde una canoa." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="6" data-title="Laguna entre colinas" data-desc="Un cuerpo de agua tranquilo rodeado de árboles y colinas, bajo un cielo con nubes." data-fact="Lagos y lagunas son reservas de agua dulce que necesitan cuidado para conservar su calidad." aria-label="Ver Laguna entre colinas">
+                                <img src="img/7.webp" alt="Un cuerpo de agua tranquilo rodeado de árboles y colinas, bajo un cielo con nubes." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="1" data-title="Río en la sabana" data-desc="Un río de aguas claras serpentea entre pastizales donde pasta el ganado bajo un cielo nublado." data-fact="Cuidar las orillas con vegetación evita que la tierra y los residuos lleguen al agua." aria-label="Ver Río en la sabana">
+                                <img src="img/2.webp" alt="Un río de aguas claras serpentea entre pastizales donde pasta el ganado bajo un cielo nublado." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="marquee-card">
+                            <button type="button" class="marquee-card-btn" data-index="4" data-title="Orilla del río" data-desc="Lanchas descansan en la orilla de un río amplio, bajo la sombra de los árboles." data-fact="Un río de caudal constante depende de que su cuenca se mantenga limpia." aria-label="Ver Orilla del río">
+                                <img src="img/5.webp" alt="Lanchas descansan en la orilla de un río amplio, bajo la sombra de los árboles." loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="marquee-toggle" id="marqueeToggle" aria-pressed="false">Pausar</button>
+            </div>
+
+            <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="galleryLightboxTitle" hidden>
+                <div class="gallery-lightbox-backdrop" data-mb-close></div>
+                <div class="gallery-lightbox-panel">
+                    <button type="button" class="gallery-lightbox-close" data-mb-close aria-label="Cerrar">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </button>
+                    <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Foto anterior">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <figure class="gallery-lightbox-figure">
+                        <img class="gallery-lightbox-img" id="galleryLightboxImg" alt="">
+                        <figcaption>
+                            <h3 id="galleryLightboxTitle"></h3>
+                            <p id="galleryLightboxDesc"></p>
+                            <p class="gallery-lightbox-fact" id="galleryLightboxFact"></p>
+                        </figcaption>
+                    </figure>
+                    <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" aria-label="Foto siguiente">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-5" class="section section-alt gs-edge-top">
+            <div class="section-heading reveal">
+                <h2>Soundtrack</h2>
+                <p>Las melodías que acompañan el viaje de Aqua, entre emoción, innovación y conciencia ambiental.</p>
+            </div>
+            <div class="soundtrack-wrap reveal">
+                <div class="disco-wrap">
+                    <div class="disco-waves" aria-hidden="true">
+                        <span class="disco-wave"></span>
+                        <span class="disco-wave"></span>
+                        <span class="disco-wave"></span>
+                    </div>
+                    <img id="disco" src="img/disco.webp" alt="" aria-hidden="true">
+                    <svg class="tonearm" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                        <line class="tonearm-arm" x1="82" y1="18" x2="30" y2="62"></line>
+                        <circle class="tonearm-pivot" cx="82" cy="18" r="7"></circle>
+                        <circle class="tonearm-head" cx="30" cy="62" r="5"></circle>
+                    </svg>
+                </div>
+                <ul class="playlist">
+                    <li><button type="button" class="track" data-track="1" data-src="Sonidos/La última gota.mp3"><span class="track-icon" aria-hidden="true"></span><span class="track-name">La última gota</span></button></li>
+                    <li><button type="button" class="track" data-track="2" data-src="Sonidos/Susurros del fondo.mp3"><span class="track-icon" aria-hidden="true"></span><span class="track-name">Susurros del fondo</span></button></li>
+                    <li><button type="button" class="track" data-track="3" data-src="Sonidos/Ecoo.mp3"><span class="track-icon" aria-hidden="true"></span><span class="track-name">Ecoo</span></button></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer" id="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="img/logo.webp" alt="Aqua" class="footer-logo">
+            </div>
+
+            <div class="footer-social">
+                <h3>Conoce nuestras redes</h3>
+                <!-- URLs de redes: mantener sincronizadas entre index.html y productora.html -->
+                <ul class="social-list">
+                    <li class="social-item">
+                        <span class="social-index" aria-hidden="true">/01/</span>
+                        <a class="social-link" href="https://www.instagram.com/soy__aqua" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Aqua (se abre en una pestaña nueva)">
+                            <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2Zm0 1.8c-2.65 0-2.98.01-4.02.06-.87.04-1.34.18-1.65.3-.42.16-.71.36-1.02.67-.31.31-.5.6-.67 1.02-.12.31-.26.78-.3 1.65C4.29 7.52 4.3 7.85 4.3 10.5v3c0 2.65.01 2.98.06 4.02.04.87.18 1.34.3 1.65.17.42.36.71.67 1.02.31.31.6.5 1.02.67.31.12.78.26 1.65.3 1.04.05 1.37.06 4.02.06s2.98-.01 4.02-.06c.87-.04 1.34-.18 1.65-.3.42-.17.71-.36 1.02-.67.31-.31.5-.6.67-1.02.12-.31.26-.78.3-1.65.05-1.04.06-1.37.06-4.02v-3c0-2.65-.01-2.98-.06-4.02-.04-.87-.18-1.34-.3-1.65a2.73 2.73 0 0 0-.67-1.02 2.73 2.73 0 0 0-1.02-.67c-.31-.12-.78-.26-1.65-.3C14.98 3.81 14.65 3.8 12 3.8Zm0 3.47a4.73 4.73 0 1 1 0 9.46 4.73 4.73 0 0 1 0-9.46Zm0 1.8a2.93 2.93 0 1 0 0 5.86 2.93 2.93 0 0 0 0-5.86Zm5.02-3.2a1.11 1.11 0 1 1 0 2.22 1.11 1.11 0 0 1 0-2.22Z"/></svg></span>
+                            <span class="social-name">Instagram</span>
+                        </a>
+                    </li>
+                    <li class="social-item">
+                        <span class="social-index" aria-hidden="true">/02/</span>
+                        <a class="social-link" href="https://www.tiktok.com/@soy__aqua" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Aqua (se abre en una pestaña nueva)">
+                            <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2h-3.2v13.4a2.6 2.6 0 1 1-2.6-2.6c.2 0 .4.02.6.05V9.6a5.8 5.8 0 1 0 5.2 5.77V9.1a7.6 7.6 0 0 0 4.3 1.3V7.2a4.3 4.3 0 0 1-4.3-4.3V2Z"/></svg></span>
+                            <span class="social-name">TikTok</span>
+                        </a>
+                    </li>
+                    <li class="social-item">
+                        <span class="social-index" aria-hidden="true">/03/</span>
+                        <a class="social-link" href="https://www.youtube.com/@aquanova-w2y" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Aqua (se abre en una pestaña nueva)">
+                            <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.21-1.5-.87-2.16c-.83-.87-1.76-.87-2.19-.92C15.44 4 12 4 12 4h-.01s-3.44 0-6.54.12c-.43.05-1.36.05-2.19.92-.66.66-.87 2.16-.87 2.16S2.17 8.96 2.17 10.7v1.6c0 1.74.22 3.49.22 3.49s.21 1.5.87 2.16c.83.87 1.92.84 2.4.94C7.4 19 12 19 12 19s3.45 0 6.55-.12c.43-.05 1.36-.05 2.19-.92.66-.66.87-2.16.87-2.16s.22-1.74.22-3.49v-1.6c0-1.74-.22-3.49-.22-3.49ZM9.95 14.4V8.9l5.4 2.76-5.4 2.75Z"/></svg></span>
+                            <span class="social-name">YouTube</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contáctanos</h3>
+                <ul>
+                    <li><a href="mailto:Azura.films2026@gmail.com">Azura.films2026@gmail.com</a></li>
+                    <li>Colombia</li>
+                    <li>Proyecto multimedia 2026</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Aqua. Todos los derechos reservados.</div>
+    </footer>
+    <script src="https://unpkg.com/scrollreveal"></script>
+     <script>
+        ScrollReveal({ reset: true });
+    </script>
+</body>
+</html>
