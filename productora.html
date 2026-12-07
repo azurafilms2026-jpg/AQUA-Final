@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Azura Films — casa productora detrás de Aqua. Quiénes somos, misión, visión, equipo y merchandising de marca.">
+    <meta name="theme-color" content="#2A0702">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="productora.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="productora-intro.js" defer></script>
+    <script src="productora-team.js" defer></script>
+    <script src="lightbox.js" defer></script>
+    <script src="merch.js" defer></script>
+    <link rel="icon" type="image/webp" sizes="32x32" href="assets/azura/favicon-32.webp">
+    <link rel="icon" type="image/webp" sizes="512x512" href="assets/azura/favicon.webp">
+    <link rel="apple-touch-icon" href="assets/azura/favicon.webp">
+    <title>Azura Films · Casa Productora</title>
+</head>
+<body class="azura">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <nav class="site-header" id="nav" aria-label="Navegación principal">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="Azura Films, volver al inicio">
+                <img src="assets/azura/logo-azura.webp" alt="Azura Films">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-back">← Inicio</a>
+                <button type="button" data-target="#quienes-somos">Quiénes somos</button>
+                 <button type="button" data-target="#equipo">Equipo</button>
+                <button type="button" data-target="#que-hacemos">Qué hacemos</button>
+                <button type="button" data-target="#merchandising">Merchandising</button>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="nav-scrim" id="navScrim" hidden></div>
+
+    <main id="main">
+        <section id="quienes-somos" class="azura-about">
+            <div class="azura-about-strip-wrap" id="azuraAboutStripWrap">
+                <div class="azura-about-strip" id="azuraAboutStrip">
+                    <img class="azura-intro-logo" id="azuraIntroLogo" src="assets/azura/logo-azura.webp" alt="">
+                    <div class="azura-about-copy" id="azuraAboutCopy">
+                        <h2 class="tag" id="azuraSomosTag">Quiénes somos</h2>
+                        <p class="azura-sr-only">Azura desarrolla proyectos audiovisuales auténticos, versátiles y de alto impacto. Su identidad transmite sofisticación, creatividad y sensibilidad estética, construyendo experiencias audiovisuales con una presencia profesional y memorable.</p>
+                        <p class="azura-about-text" id="azuraAboutText" aria-hidden="true"></p>
+                        <p class="azura-about-hint" id="azuraAboutHint">Desplaza para descubrir</p>
+                    </div>
+                    <div class="scroll-cue azura-scroll-cue" id="azuraScrollCue" aria-hidden="true">
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="azura-about-curtain">
+                <div class="azura-about-media" id="azuraAboutMedia">
+                    <img src="assets/azura/azura-photo-sunset.webp" alt="Silueta en movimiento sobre un fondo cálido, identidad visual de Azura Films" width="718" height="1100" loading="lazy" decoding="async">
+                </div>
+                <div class="azura-about-panels">
+                    <div class="azura-about-block azura-card-reveal">
+                        <h3>Misión</h3>
+                        <p>En Azura creamos y producimos contenidos multimedia de alta calidad que conectan
+                            marcas y audiencias, ofreciendo soluciones audiovisuales creativas e innovadoras
+                            desde la idea hasta la postproducción.</p>
+                    </div>
+                    <div class="azura-about-divider" aria-hidden="true"></div>
+                    <div class="azura-about-block azura-card-reveal">
+                        <h3>Visión</h3>
+                        <p>Azura aspira a consolidarse como una productora multimedia referente a nivel
+                            nacional, reconocida por desarrollar contenidos audiovisuales innovadores y de
+                            alto impacto, capaces de conectar con las audiencias, fortalecer marcas e inspirar
+                            creatividad y sensibilidad a través de historias con propósito.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="equipo" class="section section-alt azura-team">
+            <div class="azura-team-pinwrap" id="azuraTeamPinwrap">
+                <div class="azura-team-stage">
+                    <div class="azura-team-head">
+                        <span class="tag">Nuestro equipo</span>
+                        <h2>Quiénes lo hacen posible</h2>
+                        <p>Un equipo pequeño y multidisciplinario detrás de cada historia de Azura Films.</p>
+                    </div>
+                    <div class="azura-team-viewport">
+                        <div class="azura-team-rows" id="azuraTeamRows">
+                            <!-- Integrantes: para agregar, quitar o cambiar uno, edita/copia un <article>. El orden es el orden en pantalla; las filas con --reverse llevan la foto a la derecha. -->
+                            <article class="azura-team-row">
+                                <div class="azura-team-row-grid">
+                                    <div class="azura-team-media-slot"><div class="azura-team-media">
+                                        <img src="assets/azura/ivan.webp" alt="Ivan, Dirección" loading="lazy" width="640" height="800" draggable="false">
+                                    </div></div>
+                                    <div class="azura-team-copy">
+                                        <h3 class="azura-team-name">Ivan</h3>
+                                        <span class="azura-team-role">Sonido</span>
+                                        <p class="azura-team-desc">Cuida de los elementos auditivos que dan vida a cada historia, desde el diseño del sonido hasta la postproducción.</p>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="azura-team-row azura-team-row--reverse">
+                                <div class="azura-team-row-grid">
+                                    <div class="azura-team-media-slot"><div class="azura-team-media">
+                                        <img src="assets/azura/kevin.webp" alt="Kevin, Desarrollo web" loading="lazy" width="640" height="800" draggable="false">
+                                    </div></div>
+                                    <div class="azura-team-copy">
+                                        <h3 class="azura-team-name">Kevin</h3>
+                                        <span class="azura-team-role">Director</span>
+                                        <p class="azura-team-desc">Lidera la visión creativa de cada proyecto, de la idea inicial al corte final.</p>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="azura-team-row">
+                                <div class="azura-team-row-grid">
+                                    <div class="azura-team-media-slot"><div class="azura-team-media">
+                                        <img src="assets/azura/mafe.webp" alt="Mafe, Diseño" loading="lazy" width="640" height="800" draggable="false">
+                                    </div></div>
+                                    <div class="azura-team-copy">
+                                        <h3 class="azura-team-name">Mafe</h3>
+                                        <span class="azura-team-role">Desarrollo web</span>
+                                        <p class="azura-team-desc">Construye y mantiene la presencia digital de Azura, de principio a pixel.</p>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="azura-team-row azura-team-row--reverse">
+                                <div class="azura-team-row-grid">
+                                    <div class="azura-team-media-slot"><div class="azura-team-media">
+                                        <img src="assets/azura/parra.webp" alt="Parra, Producción" loading="lazy" width="640" height="800" draggable="false">
+                                    </div></div>
+                                    <div class="azura-team-copy">
+                                        <h3 class="azura-team-name">Daniel</h3>
+                                        <span class="azura-team-role">Diseño</span>
+                                        <p class="azura-team-desc">Da forma a la identidad visual de cada historia, cuidando cada detalle.</p>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="azura-team-row">
+                                <div class="azura-team-row-grid">
+                                    <div class="azura-team-media-slot"><div class="azura-team-media">
+                                        <img src="assets/azura/diego.webp" alt="Diego, Edición y sonido" loading="lazy" width="640" height="800" draggable="false">
+                                    </div></div>
+                                    <div class="azura-team-copy">
+                                        <h3 class="azura-team-name">Diego</h3>
+                                        <span class="azura-team-role">Edición</span>
+                                        <p class="azura-team-desc">Le da vida audiovisual a cada pieza en la etapa final.</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="que-hacemos" class="section section-alt">
+            <div class="section-heading reveal">
+                <span class="tag">Qué hacemos</span>
+                <h2>Servicios</h2>
+                <p>Desarrollamos contenidos audiovisuales y experiencias digitales con una misma raíz:
+                    contar historias con impacto.</p>
+            </div>
+
+            <div class="ua-grid reveal">
+                <div class="ua-card">
+                    <div class="ua-media">
+                        <img src="assets/azura/azura-photo-rodaje.webp" alt="" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16M8 4v5M16 4v5" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 12.5 4 2-4 2v-4Z" fill="currentColor"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Cine y narrativa</h3>
+                        <p>Cortometrajes y piezas audiovisuales con una historia que emociona y transforma.</p>
+                    </div>
+                </div>
+
+                <div class="ua-card">
+                    <div class="ua-media">
+                        <img src="assets/azura/azura-photo-grid.webp" alt="" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H16a5 5 0 0 0 5-5c0-3.9-4-6.5-9-6.5Z" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Diseño transmedia</h3>
+                        <p>Universos visuales que se extienden entre galerías, redes y experiencias interactivas.</p>
+                    </div>
+                </div>
+
+                <div class="ua-card">
+                    <div class="ua-media">
+                        <img src="assets/azura/azura-photo-tram.webp" alt="" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Sonido original</h3>
+                        <p>Bandas sonoras y diseño sonoro que acompañan cada pieza de nuestros universos.</p>
+                    </div>
+                </div>
+
+                <div class="ua-card">
+                    <div class="ua-media">
+                        <img src="assets/azura/azura-photo-sunset.webp" alt="" loading="lazy">
+                        <div class="ua-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a4 4 0 0 1 0 7M19 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        </div>
+                    </div>
+                    <div class="ua-body">
+                        <h3>Campañas con propósito</h3>
+                        <p>Estrategias de comunicación digital al servicio de causas ambientales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="merchandising" class="section">
+            <div class="section-heading reveal">
+                <span class="tag">Merchandising</span>
+                <h2>Merchandising</h2>
+                <p>El merchandising aplica la identidad visual de Azura en diferentes productos,
+                    fortaleciendo su reconocimiento y presencia en distintos espacios.</p>
+            </div>
+
+            <div class="merch-split reveal">
+                <div class="merch-products">
+                    <div class="merch-tabs" role="tablist" aria-label="Categoría de merchandising">
+                        <button type="button" class="merch-tab is-active" role="tab" id="merch-tab-uniformes" aria-selected="true" aria-controls="merch-panel-uniformes" tabindex="0" data-merch-tab="uniformes">Uniformes</button>
+                        <button type="button" class="merch-tab" role="tab" id="merch-tab-piezas" aria-selected="false" aria-controls="merch-panel-piezas" tabindex="-1" data-merch-tab="piezas">Piezas promocionales</button>
+                    </div>
+
+                    <!-- Agregar un producto: copia un <div class="merch-card"> dentro del panel que corresponda
+                         (el lightbox lo toma solo: usa la <img> del botón, el <h3> y el <p>).
+                         Imagen en mayor resolución opcional: data-full="ruta.jpg" en la <img>. -->
+                    <div class="merch-grid" role="tabpanel" id="merch-panel-uniformes" aria-labelledby="merch-tab-uniformes" data-merch-group="uniformes">
+                        <div class="merch-card">
+                            <button type="button" class="merch-card-media" aria-label="Ampliar foto: Buzo Cacao">
+                                <img src="assets/azura/Merch Buso Frente.webp" alt="Buzo cacao oscuro con líneas durazno en las mangas y logo Azura Films en el pecho" loading="lazy" draggable="false">
+                            </button>
+                            <h3>Buzo Cacao</h3>
+                            <p>Buzo oscuro con logo pequeño en el pecho.</p>
+                        </div>
+                        <div class="merch-card">
+                            <button type="button" class="merch-card-media" aria-label="Ampliar foto: Buzo Vino">
+                                <img src="assets/azura/Merch Buso Atras.webp" alt="Buzo vino madera con logo Azura Films en durazno centrado en el pecho" loading="lazy" draggable="false">
+                            </button>
+                            <h3>Buzo Vino</h3>
+                            <p>Buzo cacao con el logo de azura grande atras.</p>
+                        </div>
+                    </div>
+
+                    <div class="merch-grid" role="tabpanel" id="merch-panel-piezas" aria-labelledby="merch-tab-piezas" data-merch-group="piezas" hidden>
+                        <div class="merch-card">
+                            <button type="button" class="merch-card-media" aria-label="Ampliar foto: Mug oscuro">
+                                <img src="assets/azura/Merch Pocillos.webp" alt="Mug cacao oscuro con logo Azura Films en durazno" loading="lazy" draggable="false">
+                            </button>
+                            <h3>Mug oscuro</h3>
+                            <p>Taza cacao con logo en durazno.</p>
+                        </div>
+                        <div class="merch-card">
+                            <button type="button" class="merch-card-media" aria-label="Ampliar foto: Mug durazno">
+                                <img src="assets/azura/Merch Pocillos 2.webp" alt="Mug durazno cálido con logo Azura Films en cacao" loading="lazy" draggable="false">
+                            </button>
+                            <h3>Mug durazno</h3>
+                            <p>Taza durazno cálido con logo en cacao.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="assets/azura/logo-azura.webp" alt="Azura Films" class="footer-logo">
+                <p class="footer-quote">"Contamos historias que dejan huella."</p>
+            </div>
+
+            <div class="footer-social">
+                <h3>Conoce nuestras redes</h3>
+                <!-- URLs de redes: mantener sincronizadas entre index.html y productora.html -->
+                <ul class="social-list">
+                    <li class="social-item">
+                        <span class="social-index" aria-hidden="true">/01/</span>
+                        <a class="social-link" href="https://www.instagram.com/soy__aqua" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Azura Films (se abre en una pestaña nueva)">
+                            <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2Zm0 1.8c-2.65 0-2.98.01-4.02.06-.87.04-1.34.18-1.65.3-.42.16-.71.36-1.02.67-.31.31-.5.6-.67 1.02-.12.31-.26.78-.3 1.65C4.29 7.52 4.3 7.85 4.3 10.5v3c0 2.65.01 2.98.06 4.02.04.87.18 1.34.3 1.65.17.42.36.71.67 1.02.31.31.6.5 1.02.67.31.12.78.26 1.65.3 1.04.05 1.37.06 4.02.06s2.98-.01 4.02-.06c.87-.04 1.34-.18 1.65-.3.42-.17.71-.36 1.02-.67.31-.31.5-.6.67-1.02.12-.31.26-.78.3-1.65.05-1.04.06-1.37.06-4.02v-3c0-2.65-.01-2.98-.06-4.02-.04-.87-.18-1.34-.3-1.65a2.73 2.73 0 0 0-.67-1.02 2.73 2.73 0 0 0-1.02-.67c-.31-.12-.78-.26-1.65-.3C14.98 3.81 14.65 3.8 12 3.8Zm0 3.47a4.73 4.73 0 1 1 0 9.46 4.73 4.73 0 0 1 0-9.46Zm0 1.8a2.93 2.93 0 1 0 0 5.86 2.93 2.93 0 0 0 0-5.86Zm5.02-3.2a1.11 1.11 0 1 1 0 2.22 1.11 1.11 0 0 1 0-2.22Z"/></svg></span>
+                            <span class="social-name">Instagram</span>
+                        </a>
+                    </li>
+                    <li class="social-item">
+                        <span class="social-index" aria-hidden="true">/02/</span>
+                        <a class="social-link" href="https://www.tiktok.com/@soy__aqua" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Azura Films (se abre en una pestaña nueva)">
+                            <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2h-3.2v13.4a2.6 2.6 0 1 1-2.6-2.6c.2 0 .4.02.6.05V9.6a5.8 5.8 0 1 0 5.2 5.77V9.1a7.6 7.6 0 0 0 4.3 1.3V7.2a4.3 4.3 0 0 1-4.3-4.3V2Z"/></svg></span>
+                            <span class="social-name">TikTok</span>
+                        </a>
+                    </li>
+                    <li class="social-item">
+                        <span class="social-index" aria-hidden="true">/03/</span>
+                        <a class="social-link" href="https://www.youtube.com/@aquanova-w2y" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Azura Films (se abre en una pestaña nueva)">
+                            <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.21-1.5-.87-2.16c-.83-.87-1.76-.87-2.19-.92C15.44 4 12 4 12 4h-.01s-3.44 0-6.54.12c-.43.05-1.36.05-2.19.92-.66.66-.87 2.16-.87 2.16S2.17 8.96 2.17 10.7v1.6c0 1.74.22 3.49.22 3.49s.21 1.5.87 2.16c.83.87 1.92.84 2.4.94C7.4 19 12 19 12 19s3.45 0 6.55-.12c.43-.05 1.36-.05 2.19-.92.66-.66.87-2.16.87-2.16s.22-1.74.22-3.49v-1.6c0-1.74-.22-3.49-.22-3.49ZM9.95 14.4V8.9l5.4 2.76-5.4 2.75Z"/></svg></span>
+                            <span class="social-name">YouTube</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contáctanos</h3>
+                <ul>
+                    <li><a href="mailto:Azura.films2026@gmail.com">Azura.films2026@gmail.com</a></li>
+                    <li>Colombia</li>
+                    <li>Proyecto multimedia 2026</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Azura Films. Todos los derechos reservados.</div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,777 @@
+/* ==========================================================================
+   Azura Films — Página Productora
+   Tema propio y aislado del sistema Aqua de style.css. index.html no carga
+   este archivo, así que nada de lo que hay aquí sale de esta página.
+
+   Estrategia: en vez de duplicar componentes (nav, botones, tarjetas .ua-*),
+   se reasignan dentro de .azura las variables CSS compartidas que ya usan
+   esos componentes — así heredan automáticamente la identidad de Azura.
+   Solo se sobreescriben aparte los valores que style.css deja "quemados"
+   (colores que no pasan por variable).
+   ========================================================================== */
+
+.azura {
+    /* Paleta de marca Azura */
+    --azura-cacao: #2A0702;
+    --azura-vino: #44120D;
+    --azura-durazno: #E89A5B;
+    --azura-texto: #F6E6DA;
+    --azura-panel: #350B06;
+    --azura-ocaso: #E2703A;
+
+    /* Retema del sistema compartido de style.css */
+    --c-bg: var(--azura-cacao);
+    --c-surface: var(--azura-vino);
+    --c-surface-alt: var(--azura-panel);
+    --c-ink: var(--azura-texto);
+    --c-ink-soft: rgba(246, 230, 218, 0.78);
+    --c-ink-faint: rgba(246, 230, 218, 0.55);
+    --c-line: rgba(246, 230, 218, 0.16);
+
+    --c-primary: var(--azura-durazno);
+    --c-primary-600: var(--azura-durazno);
+    --c-primary-700: var(--azura-durazno);
+
+    --c-accent: var(--azura-durazno);
+    --c-accent-light: #f3c08d;
+
+    --c-highlight: var(--azura-durazno);
+    --c-highlight-dark: var(--azura-ocaso);
+    --c-highlight-light: #f3c08d;
+
+    --c-dark: var(--azura-cacao);
+    --c-dark-2: var(--azura-vino);
+    --c-on-dark: var(--azura-texto);
+    --c-on-dark-soft: rgba(246, 230, 218, 0.78);
+
+    --font-heading: "Outfit", system-ui, sans-serif;
+    --font-sub: "Outfit", system-ui, sans-serif;
+    --font-body: "Nunito Sans", system-ui, sans-serif;
+
+    --r-lg: 40px;
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.5);
+
+    /* Componente .ua-* de style.css (tarjetas "Qué hacemos"): mismos
+       nombres de variable, valores de marca Azura */
+    --ua-primary: var(--azura-durazno);
+    --ua-dark: var(--azura-texto);
+    --ua-orange: var(--azura-ocaso);
+
+    background: var(--azura-cacao);
+}
+
+/* =========================
+   AJUSTES PUNTUALES A COMPONENTES COMPARTIDOS
+   (valores que style.css no expone como variable)
+========================= */
+
+.azura .site-header { background: rgba(42, 7, 2, 0.72); }
+.azura .site-header.is-scrolled { background: rgba(42, 7, 2, 0.94); border-bottom-color: var(--c-line); }
+
+.azura .footer-logo { filter: none; }
+
+.azura .tag { background: rgba(232, 154, 91, 0.14); color: var(--azura-durazno); }
+
+.azura .btn-primary {
+    /* sólido, no degradado: un gradiente durazno→cacao deja el texto
+       blanco ilegible en el extremo claro (falla WCAG AA) */
+    background: var(--azura-durazno);
+    color: var(--azura-cacao);
+    box-shadow: 0 10px 26px rgba(232, 154, 91, 0.28);
+}
+
+.azura .ua-card { background: var(--azura-vino); }
+.azura .ua-media::after {
+    background: linear-gradient(180deg, rgba(42, 7, 2, 0) 45%, rgba(42, 7, 2, 0.65) 100%);
+}
+
+.azura .nav-back {
+    color: var(--azura-durazno) !important;
+    font-weight: 700 !important;
+}
+.azura .nav-back:hover { color: var(--azura-texto) !important; }
+
+/* =========================
+   QUIÉNES SOMOS — apertura + Misión / Visión
+   Un solo panel sticky hace de escenario para TODA la apertura: logo
+   grande que se encoge (FLIP) hasta el navbar, título "Quiénes somos" y
+   texto, superpuestos en la misma celda de un grid (así no suman
+   alturas y no queda ningún tramo de scroll con la pantalla vacía).
+   GSAP/ScrollTrigger (cargado solo en esta página) hace scrub de
+   transform/opacity sobre ese panel ya posicionado por CSS — nunca
+   controla el pin. Debajo: imagen + Misión/Visión a ancho completo que
+   sube y cubre la franja como una cortina — puro CSS (sticky + flujo
+   normal + z-index), sin JS para el cubierto en sí.
+========================= */
+
+.azura-about { position: relative; background: var(--azura-cacao); }
+
+.azura-about-strip-wrap { position: relative; height: 300vh; }
+.azura-about-strip {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: calc(var(--header-h) + var(--sp-6)) var(--sp-6) var(--sp-6);
+    background: var(--azura-cacao);
+    text-align: center;
+    overflow: hidden;
+}
+
+.azura-intro-logo {
+    grid-area: 1 / 1;
+    width: min(65vw, 620px);
+    height: auto;
+    will-change: transform, opacity;
+}
+
+.azura-about-copy {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-5);
+}
+.azura-about-strip .tag { margin: 0; }
+
+.azura-about-text {
+    max-width: 1120px;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--c-ink);
+}
+.azura-word { opacity: 0; transition: opacity 0.25s linear; }
+
+.azura-scroll-cue {
+    bottom: var(--sp-6);
+    pointer-events: none;
+}
+
+.azura-about-hint {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-ink-faint);
+}
+
+/* Máscara por palabra del título "Quiénes somos" (la arma JS en runtime) */
+.azura-intro-mask {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.2em 0;
+    margin: -0.2em 0.28em -0.2em 0;
+    vertical-align: bottom;
+}
+/* .tag es inline-flex (style.css): el espacio en blanco entre los
+   <span> de máscara se come al convertirse en hijos flex, así que el
+   espacio entre palabras se hace con margin, no con el nodo de texto. */
+.azura-intro-mask:last-child { margin-right: 0; }
+.azura-intro-mask-word {
+    display: inline-block;
+    transform-origin: left bottom;
+}
+
+@media (max-width: 768px) {
+    .azura-intro-logo { width: min(80vw, 420px); }
+}
+
+.azura-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.azura-about-curtain {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100svh;
+    border-radius: 28px 28px 0 0;
+    overflow: hidden;
+    background: var(--azura-vino);
+}
+
+.azura-about-media { position: relative; height: 100%; }
+.azura-about-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    clip-path: inset(8% round 24px);
+    transform: scale(1.1);
+    transition: clip-path 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.azura-about-media.is-revealed img {
+    clip-path: inset(0 round 0);
+    transform: scale(1);
+}
+
+.azura-about-panels {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 96px);
+    gap: clamp(16px, 2.4vw, 32px);
+}
+.azura-about-block {
+    opacity: 0;
+    transform: translateY(24px);
+}
+.azura-about-block.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.azura-about-block h3 {
+    font-size: clamp(34px, 4.3vw, 68px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--azura-durazno);
+    margin-bottom: var(--sp-3);
+}
+.azura-about-block p {
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.6;
+    color: var(--c-ink-soft);
+}
+.azura-about-divider {
+    height: 1px;
+    background: rgba(246, 230, 218, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .azura-about-strip-wrap { height: auto; }
+    .azura-about-strip { position: static; height: auto; padding: var(--sp-8) var(--sp-6); }
+    .azura-intro-logo { display: none; }
+    .azura-word { opacity: 1 !important; }
+    .azura-about-curtain { border-radius: 0; }
+    .azura-about-media img { clip-path: inset(0 round 0) !important; transform: scale(1) !important; }
+    .azura-about-block { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+    .azura-about-strip-wrap { height: 255vh; }
+    .azura-about-curtain {
+        grid-template-columns: 1fr;
+        border-radius: 24px 24px 0 0;
+        min-height: 0;
+    }
+    .azura-about-media { height: 45svh; }
+    .azura-about-media img { object-position: 50% 10%; }
+    .azura-about-panels { padding: var(--sp-6) var(--sp-5); gap: var(--sp-6); }
+    .azura-about-block h3 { font-size: clamp(28px, 8vw, 42px); }
+}
+
+/* =========================
+   EQUIPO
+   Lista-acordeón anclada. Un wrap alto (altura = integrantes ×
+   SCROLL_PER_PERSON_VH, la fija productora-team.js) con un panel sticky
+   adentro que empieza JUSTO DEBAJO del navbar fijo (top: --nav-h) y mide
+   100svh - --nav-h. Dentro: encabezado (--head-h) y un viewport
+   (--avail-h = 100svh - --nav-h - --head-h) con overflow:hidden donde la
+   lista entera se traslada (translateY) para mantener la fila activa
+   centrada.
+
+   --nav-h, --head-h y --row-compact-h / --photo-max-h los escribe el JS
+   (medidos / constantes de arriba de productora-team.js); los valores de
+   aquí son solo el respaldo por si el JS no corre.
+
+   La foto se dimensiona por ALTURA disponible (--photo-h), no por ancho:
+   así fila activa + 2 filas compactas + margen SIEMPRE caben en el
+   viewport, sin importar la relación de aspecto de la pantalla.
+
+   Geometría de una fila (modo animado, .is-anim): el slot de la foto tiene
+   tamaño CONSTANTE (--photo-h) y va anclado abajo; la fila anima su alto
+   entre compacta y activa. clip-path (que revela desde abajo) deja
+   visible exactamente la franja que cabe en la fila, con las esquinas
+   redondeadas siempre iguales (--team-radius). Sin JS/reduced-motion:
+   fila de alto automático con foto completa y texto visible.
+========================= */
+
+/* Menos aire entre el equipo y "Qué hacemos": antes 96px + 96px de padding de .section */
+.azura-team { padding-bottom: 0; }
+#que-hacemos { position: relative; padding-top: var(--sp-7); }
+/* Línea divisoria entre "Quiénes lo hacen posible" y "Qué hacemos" */
+#que-hacemos::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(var(--container), calc(100% - 2 * var(--sp-6)));
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(232, 154, 91, 0.55) 25%, rgba(232, 154, 91, 0.55) 75%, transparent);
+}
+
+.azura-team-pinwrap {
+    --azura-team-padding-inline: clamp(16px, 4vw, 64px); /* LIST_PADDING_INLINE */
+    --nav-h: var(--header-h);
+    --head-h: 150px;
+    --avail-h: calc(100svh - var(--nav-h) - var(--head-h));
+    --row-compact-h: 80px;
+    --photo-max-h: 560px;
+    --row-pad: 12px;
+    --team-radius: 16px;
+    --team-text-max: 36vw;
+    --team-gap: clamp(24px, 4vw, 80px);
+    /* Las filas vecinas solo se ven durante la transición, así que ya no se reserva su alto: la foto usa casi todo el alto disponible */
+    --photo-h: min(var(--photo-max-h), calc(var(--avail-h) - 72px));
+    position: relative;
+}
+
+.azura-team-stage {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100svh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    background: var(--c-surface-alt);
+    overflow-x: clip;
+}
+
+.azura-team-head {
+    position: relative;
+    z-index: 3;
+    flex: none;
+    background: var(--c-surface-alt);
+    padding: var(--sp-4) var(--sp-6) var(--sp-3);
+    text-align: center;
+}
+.azura-team-head .tag { margin-inline: auto; margin-bottom: var(--sp-2); }
+.azura-team-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: var(--sp-1); }
+.azura-team-head p { color: var(--c-ink-soft); font-size: 1.2rem; max-width: 780px; margin-inline: auto; }
+/* Degradado de 24px para suavizar el corte del viewport justo debajo */
+.azura-team-head::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -24px;
+    height: 24px;
+    background: linear-gradient(var(--c-surface-alt), transparent);
+    pointer-events: none;
+}
+
+.azura-team-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.azura-team-rows {
+    width: 100%;
+    padding-inline: var(--azura-team-padding-inline);
+}
+
+.azura-team-row {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--row-pad);
+}
+.azura-team-row::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: var(--c-line);
+}
+.azura-team-row:first-child::before { display: none; }
+/* Solo se ve una persona a la vez en reposo: sin línea divisoria suelta */
+.azura-team-pinwrap.is-anim .azura-team-row::before { display: none; }
+
+.azura-team-row-grid {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin-inline: auto;
+    gap: var(--team-gap);
+}
+/* Alternancia: la foto en el borde de su lado, el texto pegado a ella. */
+.azura-team-row--reverse .azura-team-row-grid { flex-direction: row-reverse; }
+
+.azura-team-media-slot {
+    position: relative;
+    flex: none;
+    height: var(--photo-h);
+    aspect-ratio: 2 / 3;   /* proporción real de las fotos (1024×1536): se ven completas, sin recorte */
+    width: auto;
+}
+.azura-team-media {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--team-radius); /* NUNCA se anula: mismo valor en clip-path */
+    overflow: hidden;
+    background: var(--azura-vino);
+    transform-origin: 50% 50%;
+}
+.azura-team-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.azura-team-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    /* Ancho FIJO: la posición horizontal del texto respecto a la foto no
+       depende del contenido de cada fila ni del estado compacto/activo. */
+    flex: 0 0 auto;
+    width: min(var(--team-text-max), 46ch);
+    min-width: 0;
+}
+.azura-team-name {
+    transform-origin: left center;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 2.8vw, 3rem);
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--azura-texto);
+}
+.azura-team-role {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azura-durazno);
+}
+.azura-team-desc {
+    font-size: clamp(1.1rem, 1.3vw, 1.45rem);
+    line-height: 1.6;
+    color: var(--azura-texto);
+    opacity: 0.85;
+    max-width: 42ch;
+}
+/* Último recurso (lo activa el JS solo si el texto no cabe en la foto) */
+.azura-team-desc.is-clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+/* ---- Modo animado (clase puesta por JS): alto de fila controlado por GSAP ---- */
+/* Recorta solo en vertical (la foto entra ±32px desde su lado sin cortarse) */
+.azura-team-pinwrap.is-anim .azura-team-row {
+    padding-block: 0;
+    overflow-x: visible;
+    overflow-y: clip;
+}
+.azura-team-pinwrap.is-anim .azura-team-row-grid { height: 100%; }
+/* La foto va centrada en la fila: el recorte simétrico del clip-path deja
+   ver el CENTRO de la foto en la franja compacta. */
+.azura-team-pinwrap.is-anim .azura-team-media-slot { align-self: center; }
+
+@media (max-width: 768px) {
+    .azura-team-head { padding: var(--sp-3) var(--sp-5) var(--sp-2); }
+    .azura-team-head p { font-size: 1.05rem; }
+    .azura-team-pinwrap { --team-text-max: 100%; }
+    .azura-team-copy { width: auto; }
+
+    /* Foto arriba (por altura disponible), texto abajo superpuesto con
+       degradado: funciona a cualquier alto de fila sin reacomodar. */
+    .azura-team-row-grid { display: block; }
+    .azura-team-media-slot { width: 100%; aspect-ratio: auto; }
+    .azura-team-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(42, 7, 2, 0.94), rgba(42, 7, 2, 0.7) 35%, rgba(42, 7, 2, 0.35) 85%);
+        pointer-events: none;
+    }
+    .azura-team-pinwrap.is-anim .azura-team-media-slot {
+        position: absolute;
+        left: 0; right: 0; top: 50%;
+        margin: 0;
+        transform: translateY(-50%);
+    }
+    .azura-team-pinwrap.is-anim .azura-team-copy {
+        position: absolute;
+        left: 0; right: 0; bottom: var(--row-pad);
+        padding: 0 var(--sp-4) var(--sp-3);
+    }
+    .azura-team-name { font-size: clamp(1.6rem, 7vw, 2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .azura-team-pinwrap { height: auto !important; --photo-h: min(var(--photo-max-h), 70svh); }
+    .azura-team-stage { position: static; height: auto; }
+    .azura-team-viewport { overflow: visible; }
+    .azura-team-rows { transform: none !important; }
+    .azura-team-row { height: auto !important; overflow: visible; padding-block: var(--sp-5); }
+    .azura-team-media { clip-path: none !important; transform: none !important; }
+    .azura-team-copy, .azura-team-copy > * { transform: none !important; opacity: 1 !important; }
+
+    @media (max-width: 768px) {
+        .azura-team-row-grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-4); }
+        .azura-team-media-slot { position: relative; }
+        .azura-team-media::after { display: none; }
+        .azura-team-copy { position: relative; padding: 0; }
+    }
+}
+
+/* =========================
+   MERCHANDISING
+========================= */
+
+.merch-split {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.merch-products {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    width: 100%;
+    max-width: 880px;
+    margin-inline: auto;
+}
+.merch-tabs { margin-inline: auto; }
+
+.merch-tabs {
+    display: inline-flex;
+    gap: var(--sp-1);
+    padding: 6px;
+    background: var(--azura-panel);
+    border-radius: var(--r-full);
+    width: fit-content;
+}
+.merch-tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--r-full);
+    background: transparent;
+    color: var(--c-ink-soft);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.merch-tab.is-active { background: var(--azura-durazno); color: var(--azura-cacao); }
+/* Los botones siempre por encima del halo de las tarjetas, y todo el botón (con padding) es clicable */
+.merch-tabs { position: relative; z-index: 2; }
+.merch-tab { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.merch-tab:focus-visible { outline: 2px solid var(--azura-durazno); outline-offset: 2px; }
+.merch-tab.is-active:focus-visible { outline-color: var(--azura-texto); }
+.merch-empty {
+    color: var(--c-ink-soft);
+    font-size: 0.95rem;
+    padding: var(--sp-6) 0;
+    grid-column: 1 / -1;
+}
+
+.merch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5);
+}
+.merch-grid[hidden] { display: none; }
+
+.merch-card { padding-top: var(--sp-1); }
+
+.merch-card-media {
+    /* sin overflow:hidden aquí — el halo de ::before necesita poder
+       "sangrar" fuera de esta caja; el recorte redondeado vive en la
+       imagen misma (un <img> con border-radius se recorta solo) */
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    transition: transform var(--dur) var(--ease);
+    /* ahora es un <button> (abre el lightbox): sin estilos nativos */
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.merch-card-media:focus { outline: none; }
+.merch-card-media:focus-visible { outline: 2px solid var(--azura-durazno); outline-offset: 6px; border-radius: 32px; }
+.merch-card-media img {
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;   /* el clic lo recibe el botón */
+}
+.merch-card-media::before {
+    content: "";
+    position: absolute;
+    inset: -22%;
+    background: radial-gradient(circle, rgba(232, 154, 91, 0.55), transparent 65%);
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;   /* CAUSA del selector roto: este halo (inset:-22%) tapaba los botones */
+    transition: opacity var(--dur) var(--ease);
+}
+.merch-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 32px;
+    background: var(--azura-vino);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.6s var(--ease), box-shadow var(--dur) var(--ease);
+}
+.merch-card:hover .merch-card-media,
+.merch-card:focus-within .merch-card-media {
+    transform: translateY(-8px);
+}
+.merch-card:hover .merch-card-media::before,
+.merch-card:focus-within .merch-card-media::before { opacity: 1; }
+.merch-card:hover .merch-card-media img,
+.merch-card:focus-within .merch-card-media img {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.merch-card h3 {
+    margin-top: var(--sp-4);
+    font-size: 1.05rem;
+    color: var(--azura-texto);
+}
+.merch-card p {
+    color: var(--c-ink-soft);
+    font-size: 0.95rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+}
+
+@media (max-width: 600px) {
+    .merch-grid { grid-template-columns: 1fr; max-width: 360px; margin-inline: auto; }
+}
+
+
+/* =========================
+   LIGHTBOX (lightbox.js) — ampliar fotos de merchandising
+========================= */
+.lb {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;           /* por encima del navbar (500) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+}
+.lb[hidden] { display: none; }
+.lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    cursor: zoom-out;
+}
+.lb-stage {
+    position: relative;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+    max-width: 90vw;
+    cursor: zoom-out;
+}
+.lb-img {
+    display: block;
+    /* MARCO FIJO: todas las fotos se ven del mismo tamaño (2:3, el de las fotos de
+       producto), sin importar la proporción real de cada archivo (contain: no se deforma) */
+    --lb-h: min(85vh, calc(100dvh - 150px));
+    width: min(90vw, calc(var(--lb-h) * 2 / 3));
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: 32px;     /* misma esquina que las fotos de producto */
+    background: var(--azura-vino);
+    box-shadow: var(--shadow-lg);
+    cursor: default;
+    -webkit-user-drag: none;
+}
+.lb-caption { text-align: center; max-width: 60ch; cursor: default; }
+.lb-title { font-size: 1.15rem; color: var(--azura-texto); }
+.lb-desc { color: var(--c-ink-soft); font-size: 0.98rem; margin-top: var(--sp-1); }
+.lb-btn {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--r-full);
+    background: rgba(42, 7, 2, 0.7);
+    color: var(--azura-texto);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+}
+.lb-btn:hover { background: var(--azura-durazno); color: var(--azura-cacao); }
+.lb-btn:focus { outline: none; }
+.lb-btn:focus-visible { outline: 2px solid var(--azura-durazno); outline-offset: 3px; }
+.lb-btn[hidden], .lb-count[hidden] { display: none; }
+.lb-close { top: 20px; right: 20px; font-size: 1.15rem; }
+.lb-nav { top: 50%; transform: translateY(-50%); }
+.lb-prev { left: 20px; }
+.lb-next { right: 20px; }
+.lb-count {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    font-size: 0.85rem;
+    color: var(--c-ink-soft);
+    letter-spacing: 0.05em;
+}
+@media (max-width: 768px) {
+    .lb-img { --lb-h: min(85vh, calc(100dvh - 170px)); width: min(94vw, calc(var(--lb-h) * 2 / 3)); }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lb-close { top: 12px; right: 12px; }
+    .lb-count { top: 24px; left: 16px; }
+}
+
+/* Jerarquía tipográfica de la productora: títulos algo más chicos, texto algo más grande */
+.azura .section-heading h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.azura .section-heading p { font-size: 1.2rem; }
+.azura .ua-body h3 { font-size: 1.15rem; }
+.azura .ua-body p { font-size: 1.05rem; }
